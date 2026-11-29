@@ -1,0 +1,10 @@
+Credits for ForeverLazy Compass
+===============================
+
+ForeverLazy Compass is free software under the GNU General Public License, version 3 or later (see LICENSE).
+
+Quest, NPC, object and item data come from Questie (GPL-3.0): https://github.com/Questie/Questie
+It is built on HereBeDragons, CallbackHandler and LibStub, which keep their own licences (see their folders under libs).
+The tombstone and compass pictures are our own drawings.
+
+ForeverLazy Compass is not affiliated with Blizzard Entertainment or the Questie team.

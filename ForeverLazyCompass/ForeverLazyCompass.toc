@@ -1,0 +1,28 @@
+## Interface: 16001
+## Title: ForeverLazy Compass
+## Notes: A compass bar for WoW Forever: directions, your quest targets and hand-ins, your own map pins, your group and your body. Works with Questie.
+## Version: 0.1.0
+## Author: everyday3d
+## License: GPL-3.0-or-later
+## X-Website: https://github.com/everyday3d/ForeverLazyCompass
+## IconTexture: Interface\AddOns\ForeverLazyCompass\media\icon.tga
+## X-Curse-Project-ID: 1840119
+## SavedVariables: ForeverLazyCompassDB
+## OptionalDeps: Questie, QuestieDB, TomTom
+
+libs\libs.xml
+Core.lua
+Data.lua
+data\Quests.lua
+data\Npcs.lua
+data\Objects.lua
+data\Items.lua
+data\Zones.lua
+CompassExtras.lua
+CompassBar.lua
+Quests.lua
+Pins.lua
+Questie.lua
+Party.lua
+Bar.lua
+Options.lua

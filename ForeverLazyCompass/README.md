@@ -1,0 +1,40 @@
+# ForeverLazy Compass
+
+A compass bar for WoW Forever. It shows:
+
+- **Directions** (N, E, S, W) and the distance to each marker
+- **Your quests:** the nearest place for each one, and where to hand it in
+- **Your own map pins:** Alt + left-click the world map, or `/fc pin 45 60`. Right-click a pin on a map to remove it
+- **Your group,** by initial and class colour (outdoors; the game gives addons no positions in dungeons)
+- **Your body** when you are a ghost
+
+Right-click the bar for a quick menu, and hover a marker to see what it is. Drag the bar to move it.
+
+## With Questie
+
+Questie is optional.
+
+- Its quest data is used once it has loaded. ForeverLazy Compass's own data fills any gaps.
+- The quest you focus in Questie's tracker comes first.
+- If TomTom is **not** installed, Questie's "Set TomTom Target" and Ctrl + click on its map icons put a pin on the compass.
+  To do that, ForeverLazy Compass answers in TomTom's place, for Questie only. You can switch this off in the settings.
+  With TomTom installed, those buttons go to TomTom as usual.
+
+## With Forever Lazy
+
+Sharing one bar needs a Forever Lazy version **newer than 0.35.1**. With 0.35.1 or older you will see two compasses: switch Forever Lazy's off with `/lazy compass`.
+
+There is one bar, drawn by ForeverLazy Compass. Forever Lazy adds your next stop to it, and its own quest markers take the place of
+ForeverLazy Compass's. The first time, the bar takes over Forever Lazy's compass settings and position.
+
+## Commands
+
+`/fc` (on or off), `/fc pin [x y] [name]`, `/fc pins [clear]`, `/fc lock`, `/fc options`, `/fc debug`
+
+## Install
+
+Put the `ForeverLazyCompass` folder in `World of Warcraft\_forever_\Interface\AddOns` and fully restart the game.
+
+## Licence
+
+GPL-3.0-or-later. Quest data comes from Questie (GPL-3.0); built on HereBeDragons, CallbackHandler and LibStub. See `media/CREDITS.txt`.
