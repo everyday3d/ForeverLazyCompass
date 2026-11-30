@@ -40,11 +40,14 @@ end
 --------------------------------------------------------------------------------
 -- What goes on the bar
 --------------------------------------------------------------------------------
-local function QuestSource(t)
+-- top: my first quest (the focused one, else the nearest). It alone gets the skull; a skull on every quest buried the rest of the
+-- bar, so the other unfinished ones are thin ticks. A hand-in keeps its ? wherever it comes
+local function QuestSource(t, top)
     local name = t.title
     if t.line and t.line ~= "" then name = name .. " - " .. t.line end
     return { t.instance, t.x, t.y, QUEST_COLOR, nil, nil,
-        { who = t.focused and "Focused quest" or "My quest", name = name, kind = t.done and "turnin" or "kill" } }
+        { who = t.focused and "Focused quest" or "My quest", name = name,
+          kind = t.done and "turnin" or (top and "kill" or "more") } }
 end
 
 -- someone another addon already marks (its partner or friend) is not marked twice
@@ -70,7 +73,7 @@ function addon.Collect(px, py, pinst, now)
     local pins = db.showPins and addon.Pins.Sources(pinst, px, py) or {}
     local party = db.showParty and addon.Party.Sources() or {}
 
-    if quests[1] then sources[#sources + 1] = QuestSource(quests[1]) end
+    if quests[1] then sources[#sources + 1] = QuestSource(quests[1], true) end
     for i = 1, math.min(MAX_PINS, #pins) do sources[#sources + 1] = pins[i] end
     for _, s in ipairs(party) do
         if not Near(sources, s) then sources[#sources + 1] = s end

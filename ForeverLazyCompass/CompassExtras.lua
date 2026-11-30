@@ -288,6 +288,12 @@ function addon.CompassDraw(bar, drawn, facing, px, py)
             m.icon:Show()
             m:SetSize(16, 18)
         end
+        -- a lesser quest (ForeverLazyCompass): a thin tick, so it never buries what matters
+        if info and info.kind == "more" then
+            m.icon:Hide()
+            m.tex:SetColorTexture(s[4][1], s[4][2], s[4][3], 0.85)
+            m:SetSize(4, 18)
+        end
         -- the tombstone does not wait for the icons option: it is the only thing on the bar then
         if info and info.kind == "corpse" then
             m.tex:SetColorTexture(0, 0, 0, 0)

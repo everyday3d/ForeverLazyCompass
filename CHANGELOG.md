@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+### Fixed
+- A skull on every quest buried the rest of the bar. Only your top quest (the focused one, else the nearest) gets a skull now; other unfinished quests are thin gold ticks, and hand-ins keep their `?`.
+- Where markers meet, the more important one is now on top.
+
 ## 0.1.0
 
 The first release. It is new and has **not yet been tried in the real game**, so please report what you see.

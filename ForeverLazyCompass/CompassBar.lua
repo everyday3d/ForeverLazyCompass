@@ -84,6 +84,8 @@ function addon.CompassPlace(bar, sources, pinst, px, py, facing)
                         m.tex:SetColorTexture(unpack(s[4]))
                         m:SetSize(10, 18)
                     end
+                    -- sources come most important first: where two meet, the more important one is the one on top
+                    if m.SetFrameLevel and bar.GetFrameLevel then m:SetFrameLevel((bar:GetFrameLevel() or 1) + #bar.markers - n + 1) end
                     m:Show()
                 end
             end
