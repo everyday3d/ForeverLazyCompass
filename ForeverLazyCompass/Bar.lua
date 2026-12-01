@@ -184,6 +184,7 @@ function addon.CompassMenu()
         Switch("Distance under the markers", "compassDistance"),
         Switch("Quest icons", "compassIcons"),
         Switch("Next stop in words", "compassText"),
+        Switch("Soft pill look", "compassPill"),
         Switch("My quests", "showQuests"),
         Switch("My map pins", "showPins"),
         Switch("My group", "showParty"),
@@ -205,7 +206,7 @@ local function Import(provider)
     local s = Ask(provider, "Settings")
     if not s then return end
     db.imported = true
-    for _, key in ipairs({ "compassDirections", "compassDistance", "compassIcons", "compassText" }) do db[key] = s[key] == true end
+    for _, key in ipairs({ "compassDirections", "compassDistance", "compassIcons", "compassText", "compassPill" }) do db[key] = s[key] == true end
     for _, key in ipairs({ "compassScale", "compassLocked", "compassHideCombat", "compassHideResting", "compassHideTaxi",
                            "compassHideInstance", "units" }) do
         if s[key] ~= nil then db[key] = s[key] end

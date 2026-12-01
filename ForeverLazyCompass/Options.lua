@@ -18,6 +18,7 @@ local LEFT = {
     { "compassDistance", "Distance under each marker" },
     { "compassIcons", "Quest icons instead of blocks" },
     { "compassText", "Next stop in words under the bar" },
+    { "compassPill", "Soft pill look (rounded, pointer)" },
     { "compassLocked", "Lock it (untick to drag it)" },
 }
 local RIGHT = {

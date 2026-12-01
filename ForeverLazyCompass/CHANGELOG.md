@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2
+
+### New
+- **Soft pill look** (off until you pick it: right-click the bar, or the settings page). A rounded, outlined bar with a pointer in the middle, bigger and bolder N, E, S and W, markers that fade and shrink towards the edges, and a different picture for each kind of marker: a skull for what to kill, `?` for a hand-in, a star for your pins, a diamond for the next stop, a dot in their class colour for your group, and a tombstone for your body.
+- **Fresh quest data** from QuestieDB 1.1.8.
+
+Please report anything that looks wrong.
 ## 0.1.1
 
 ### Fixed
