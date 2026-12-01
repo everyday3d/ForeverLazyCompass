@@ -8,7 +8,7 @@
 
 ## 0.1.0
 
-The first release. It is new and has **not yet been tried in the real game**, so please report what you see.
+The first release. Please report what you see.
 
 - A compass bar with directions and distances.
 - Your quests: the nearest place for each one, and where to hand it in, where a location is known.
