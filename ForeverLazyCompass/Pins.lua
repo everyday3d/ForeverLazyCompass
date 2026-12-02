@@ -130,14 +130,16 @@ end
 
 -- Asking a guard: the flag they put on the map goes on the compass, with the picture of what I asked for, until I get there.
 -- It is not a saved pin. (With Forever Lazy installed, it does this itself.)
-local guard, lastGossip, lastSig = nil, -100, nil
+local guard, lastGossip, lastSig, talking = nil, -100, nil, false
 function Pins.GuardCheck()
     local loaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
     if loaded and loaded("ForeverLazy") then return end
     local hbd = ns.api.hbd
-    if GetTime() - lastGossip > 8 or not (hbd and addon.CompassGuardFlag) then return end
+    if (not talking and GetTime() - lastGossip > 8) or not (hbd and addon.CompassGuardFlag) then return end
     local map, zx, zy, name, sig = addon.CompassGuardFlag()
-    if not map or sig == lastSig then return end
+    if not map then return end
+    sig = sig .. ":" .. tostring(addon.CompassAskedStamp and addon.CompassAskedStamp() or 0)
+    if sig == lastSig then return end
     lastSig = sig
     local x, y, inst = hbd:GetWorldCoordinatesFromZone(zx, zy, map)
     if not x then return end
@@ -152,7 +154,7 @@ if CreateFrame then
     local ev = CreateFrame("Frame")
     for _, e in ipairs({ "GOSSIP_SHOW", "GOSSIP_CLOSED", "DYNAMIC_GOSSIP_POI_UPDATED", "GOSSIP_POI_UPDATE" }) do pcall(ev.RegisterEvent, ev, e) end
     ev:SetScript("OnEvent", function(_, event)
-        if event == "GOSSIP_SHOW" or event == "GOSSIP_CLOSED" then Pins.GuardGossip() end
+        if event == "GOSSIP_SHOW" or event == "GOSSIP_CLOSED" then Pins.GuardGossip(); talking = event == "GOSSIP_SHOW" end
         if event ~= "GOSSIP_SHOW" and C_Timer then C_Timer.After(0.4, function() pcall(Pins.GuardCheck) end) end
     end)
 end

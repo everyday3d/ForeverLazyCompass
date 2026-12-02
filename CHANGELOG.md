@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4
+
+A `/reload` is enough after updating.
+
+### Fixed
+- A guard's answer is caught even if you take a while choosing, and asking for the same thing again marks it again.
+
 ## 0.1.3
 
 A `/reload` is enough after updating.
