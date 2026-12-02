@@ -114,6 +114,25 @@ function Pins.Sources(pinst, px, py)
     return out
 end
 
+-- true once when I walk up to one of my pins (or got to a guard's spot). A pin dropped where I stand says nothing until I have
+-- been away from it and come back
+local NEAR, AWAY = 15, 30
+local armed = setmetatable({}, { __mode = "k" })
+local guardReached = false
+function Pins.Reached(pinst, px, py)
+    local hit = guardReached
+    guardReached = false
+    if not px then return hit end
+    for _, p in ipairs(List()) do
+        if p.instance == pinst then
+            local d = (p.x - px) ^ 2 + (p.y - py) ^ 2
+            if d > AWAY ^ 2 then armed[p] = true
+            elseif d <= NEAR ^ 2 and armed[p] then armed[p] = nil; hit = true end
+        end
+    end
+    return hit
+end
+
 function Pins.Command(rest)
     local a, b, name = (rest or ""):match("^%s*([%d%.]+)[%s,]+([%d%.]+)%s*(.*)$")
     local zx, zy
@@ -147,7 +166,7 @@ function Pins.GuardCheck()
 end
 function Pins.GuardGossip() lastGossip = GetTime() end
 function Pins.Guard(pinst, px, py)
-    if guard and px and guard.instance == pinst and (guard.x - px) ^ 2 + (guard.y - py) ^ 2 <= 20 ^ 2 then guard = nil end
+    if guard and px and guard.instance == pinst and (guard.x - px) ^ 2 + (guard.y - py) ^ 2 <= 20 ^ 2 then guard, guardReached = nil, true end
     return guard
 end
 if CreateFrame then

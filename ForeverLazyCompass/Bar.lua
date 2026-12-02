@@ -153,6 +153,9 @@ function addon.Update(dt)
     end
     addon.CompassTargetText(bar, target, px, py, pinst)
     addon.CompassPlace(bar, sources, pinst, px, py, facing)
+    -- reached one of my pins, or where a guard sent me (not while flying past, or as a ghost)
+    local reached = addon.Pins.Reached(pinst, px, py)
+    if reached and not body and not (UnitOnTaxi and UnitOnTaxi("player")) then addon.CompassArrived(bar) end
 end
 
 function addon.ApplyLayout()
@@ -190,6 +193,7 @@ function addon.CompassMenu()
         Switch("Quest icons", "compassIcons"),
         Switch("Next stop in words", "compassText"),
         Switch("Soft pill look", "compassPill"),
+        Switch("Flash and ding on arrival", "compassArrive"),
         Switch("My quests", "showQuests"),
         Switch("My map pins", "showPins"),
         Switch("My group", "showParty"),
@@ -213,7 +217,7 @@ local function Import(provider)
     db.imported = true
     for _, key in ipairs({ "compassDirections", "compassDistance", "compassIcons", "compassText", "compassPill" }) do db[key] = s[key] == true end
     for _, key in ipairs({ "compassScale", "compassLocked", "compassHideCombat", "compassHideResting", "compassHideTaxi",
-                           "compassHideInstance", "units" }) do
+                           "compassHideInstance", "units", "compassArrive" }) do
         if s[key] ~= nil then db[key] = s[key] end
     end
     if s.pos then db.pos.compass = { point = s.pos.point, x = s.pos.x, y = s.pos.y } end
@@ -230,6 +234,8 @@ end
 
 ForeverLazyCompass = {
     Register = Register,
+    -- another addon's spot was reached: flash and ding, if that is switched on. True when it did
+    Arrived = function() return addon.CompassArrived(bar) end,
     Toggle = function() addon.Toggle() end,
     OpenOptions = function() if addon.OpenOptions then addon.OpenOptions() end end,
     AddPin = function(map, x, y, name) return addon.Pins.Add(map, x, y, name) ~= nil end,

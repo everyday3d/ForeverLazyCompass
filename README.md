@@ -12,6 +12,8 @@ A compass bar for WoW Forever. It shows:
 
 Right-click the bar for a quick menu, and hover a marker to see what it is. Drag the bar to move it.
 
+It flashes gold and gives a soft ding when you reach one of your pins or a guard's spot (you can switch that off).
+
 ## With Questie
 
 Questie is optional.

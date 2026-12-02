@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5
+
+A `/reload` is enough after updating.
+
+### New
+- **The compass tells you when you get there.** It flashes gold and gives a soft ding when you reach one of your pins or a guard's spot. On to start with; switch it off in the bar's right-click menu or the settings.
+
 ## 0.1.4
 
 A `/reload` is enough after updating.

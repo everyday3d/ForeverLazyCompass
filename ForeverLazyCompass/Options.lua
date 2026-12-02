@@ -19,6 +19,7 @@ local LEFT = {
     { "compassIcons", "Quest icons instead of blocks" },
     { "compassText", "Next stop in words under the bar" },
     { "compassPill", "Soft pill look (rounded, pointer)" },
+    { "compassArrive", "Flash and ding at pins and guard spots" },
     { "compassLocked", "Lock it (untick to drag it)" },
 }
 local RIGHT = {
