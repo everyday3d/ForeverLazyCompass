@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.3
+
+A `/reload` is enough after updating.
+
+### New
+- **Guard pictures.** Ask a guard where something is and it goes on the compass with a picture of what you asked for, until you get there.
+
+### Changed
+- **The soft pill look is now the usual one.** The plain bar is still there: right-click the bar, or the settings page.
+- **Fresh quest data** from QuestieDB 1.1.9.
+
+Please report anything that looks wrong.
+
 ## 0.1.2
 
 ### New

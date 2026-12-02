@@ -128,6 +128,35 @@ function Pins.Command(rest)
     if not Pins.Add(map, zx, zy, name) then addon.Print("no pin: use /fc pin, or /fc pin 45 60 (numbers from 0 to 100).") end
 end
 
+-- Asking a guard: the flag they put on the map goes on the compass, with the picture of what I asked for, until I get there.
+-- It is not a saved pin. (With Forever Lazy installed, it does this itself.)
+local guard, lastGossip, lastSig = nil, -100, nil
+function Pins.GuardCheck()
+    local loaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+    if loaded and loaded("ForeverLazy") then return end
+    local hbd = ns.api.hbd
+    if GetTime() - lastGossip > 8 or not (hbd and addon.CompassGuardFlag) then return end
+    local map, zx, zy, name, sig = addon.CompassGuardFlag()
+    if not map or sig == lastSig then return end
+    lastSig = sig
+    local x, y, inst = hbd:GetWorldCoordinatesFromZone(zx, zy, map)
+    if not x then return end
+    guard = { instance = inst, x = x, y = y, name = "Guard: " .. tostring(name), serviceIcon = addon.CompassServiceIcon(addon.CompassAskedFor(), name) }
+end
+function Pins.GuardGossip() lastGossip = GetTime() end
+function Pins.Guard(pinst, px, py)
+    if guard and px and guard.instance == pinst and (guard.x - px) ^ 2 + (guard.y - py) ^ 2 <= 20 ^ 2 then guard = nil end
+    return guard
+end
+if CreateFrame then
+    local ev = CreateFrame("Frame")
+    for _, e in ipairs({ "GOSSIP_SHOW", "GOSSIP_CLOSED", "DYNAMIC_GOSSIP_POI_UPDATED", "GOSSIP_POI_UPDATE" }) do pcall(ev.RegisterEvent, ev, e) end
+    ev:SetScript("OnEvent", function(_, event)
+        if event == "GOSSIP_SHOW" or event == "GOSSIP_CLOSED" then Pins.GuardGossip() end
+        if event ~= "GOSSIP_SHOW" and C_Timer then C_Timer.After(0.4, function() pcall(Pins.GuardCheck) end) end
+    end)
+end
+
 -- Alt + left-click on the world map
 local hooked
 function Pins.HookMap()

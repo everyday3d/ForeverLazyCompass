@@ -73,6 +73,11 @@ function addon.Collect(px, py, pinst, now)
     local pins = db.showPins and addon.Pins.Sources(pinst, px, py) or {}
     local party = db.showParty and addon.Party.Sources() or {}
 
+    local guard = addon.Pins.Guard(pinst, px, py)
+    if guard and guard.instance == pinst then
+        sources[#sources + 1] = { guard.instance, guard.x, guard.y, { 1, 0.4, 0.4 }, nil, nil, { who = "Next stop", name = guard.name, wp = guard } }
+        target = target or guard
+    end
     if quests[1] then sources[#sources + 1] = QuestSource(quests[1], true) end
     for i = 1, math.min(MAX_PINS, #pins) do sources[#sources + 1] = pins[i] end
     for _, s in ipairs(party) do

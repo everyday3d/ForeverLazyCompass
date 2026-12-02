@@ -9,7 +9,7 @@ ns.api = { hbd = LibStub and LibStub("HereBeDragons-2.0", true), pins = LibStub 
 
 local DEFAULTS = {
     compassBar = true,
-    compassDirections = true, compassDistance = true, compassIcons = true, compassText = false,
+    compassDirections = true, compassDistance = true, compassIcons = true, compassText = false, compassPill = true,
     compassScale = 1, compassLocked = false,
     compassHideCombat = false, compassHideResting = false, compassHideTaxi = false, compassHideInstance = true,
     showQuests = true, showPins = true, showParty = true, showBody = true,
