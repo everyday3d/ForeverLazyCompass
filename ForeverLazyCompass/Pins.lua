@@ -100,17 +100,31 @@ function Pins.Clear()
 end
 
 -- the pins on my continent as compass sources, nearest first
+-- (asked for twenty times a second: the lists and each pin's marker are kept, not made anew)
+local near, out, dist = {}, {}, {}
+local markers = setmetatable({}, { __mode = "k" })
+local function Nearer(a, b) return dist[a] < dist[b] end
 function Pins.Sources(pinst, px, py)
-    local near = {}
+    local n = 0
     for _, p in ipairs(List()) do
-        if p.instance == pinst then near[#near + 1] = { pin = p, dist = (p.x - px) ^ 2 + (p.y - py) ^ 2 } end
+        if p.instance == pinst then
+            n = n + 1
+            near[n] = p
+            dist[p] = (p.x - px) ^ 2 + (p.y - py) ^ 2
+        end
     end
-    table.sort(near, function(a, b) return a.dist < b.dist end)
-    local out = {}
-    for i, e in ipairs(near) do
-        local p = e.pin
-        out[i] = { p.instance, p.x, p.y, COLOR, nil, 1, { who = p.from and (p.from .. " target") or "My pin", name = p.name }, pin = p }
+    for i = #near, n + 1, -1 do near[i] = nil end
+    table.sort(near, Nearer)
+    for i = 1, n do
+        local p = near[i]
+        local m = markers[p]
+        if not m then
+            m = { p.instance, p.x, p.y, COLOR, nil, 1, { who = p.from and (p.from .. " target") or "My pin", name = p.name }, pin = p }
+            markers[p] = m
+        end
+        out[i] = m
     end
+    for i = #out, n + 1, -1 do out[i] = nil end
     return out
 end
 

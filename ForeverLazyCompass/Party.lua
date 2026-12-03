@@ -8,12 +8,15 @@ addon.Party = Party
 
 local FALLBACK = { 0.4, 0.8, 1 }
 
+local colours = {}
 local function Colour(unit)
     local _, class
     if UnitClass then _, class = UnitClass(unit) end
     local c = class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[class]
-    if c then return { c.r, c.g, c.b } end
-    return FALLBACK
+    if not c then return FALLBACK end
+    local kept = colours[class]
+    if not kept then kept = { c.r, c.g, c.b }; colours[class] = kept end
+    return kept
 end
 
 -- the first letter, whole even when it is not a plain A to Z one

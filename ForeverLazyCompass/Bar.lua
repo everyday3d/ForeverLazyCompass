@@ -42,12 +42,21 @@ end
 --------------------------------------------------------------------------------
 -- top: my first quest (the focused one, else the nearest). It alone gets the skull; a skull on every quest buried the rest of the
 -- bar, so the other unfinished ones are thin ticks. A hand-in keeps its ? wherever it comes
+local topMarks = setmetatable({}, { __mode = "k" })
+local otherMarks = setmetatable({}, { __mode = "k" })
 local function QuestSource(t, top)
+    -- the quest list is looked up twice a second and drawn twenty times: each quest's marker is made once for it
+    local store = otherMarks
+    if top then store = topMarks end
+    local kept = store[t]
+    if kept then return kept end
     local name = t.title
     if t.line and t.line ~= "" then name = name .. " - " .. t.line end
-    return { t.instance, t.x, t.y, QUEST_COLOR, nil, nil,
+    kept = { t.instance, t.x, t.y, QUEST_COLOR, nil, nil,
         { who = t.focused and "Focused quest" or "My quest", name = name,
           kind = t.done and "turnin" or (top and "kill" or "more") } }
+    store[t] = kept
+    return kept
 end
 
 -- someone another addon already marks (its partner or friend) is not marked twice

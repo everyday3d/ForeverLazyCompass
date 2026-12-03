@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.6
+
+A `/reload` is enough after updating.
+
+### Changed
+- **Lighter on your computer.** The bar, its markers and party sharing do less work each time they update.
+- **Fresh quest data** from QuestieDB 1.1.10.
+
 ## 0.1.5
 
 A `/reload` is enough after updating.
