@@ -82,6 +82,7 @@ function addon.OptionsRefresh()
     if not (built and db) then return end
     for key, box in pairs(boxes) do box:SetChecked(db[key] == true) end
     if panel.size then panel.size:SetText(string.format("Size: %.1f", db.compassScale or 1)) end
+    if panel.skin then panel.skin:SetText("Skin: " .. addon.CompassSkinName()) end
     if panel.units then panel.units:SetText("Distances in " .. (db.units == "m" and "metres" or db.units == "steps" and "steps" or "yards")) end
 end
 
@@ -112,7 +113,14 @@ local function Build()
         addon.RefreshOptions()
     end)
 
-    Button("Put the bar back at the top", 16, y - 76, 200, function()
+    panel.skin = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    panel.skin:SetPoint("TOPLEFT", 20, y - 76)
+    Button("Change", 196, y - 72, 80, function()
+        addon.CompassNextSkin()
+        addon.RefreshOptions()
+    end)
+
+    Button("Put the bar back at the top", 16, y - 108, 200, function()
         addon.GetDB().pos.compass = nil
         addon.ApplyLayout()
     end)

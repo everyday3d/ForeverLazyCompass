@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7
+
+Fully restart the game after updating (this version adds new files).
+
+### New
+- **Compass skins.** Parchment, Gold trim, Minimal, Neon, Faction banner, Ruler, Snowstorm and Gryphons, besides the usual look. Pick one in the options, or right-click the compass.
+
 ## 0.1.6
 
 A `/reload` is enough after updating.

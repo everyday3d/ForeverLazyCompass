@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: ForeverLazy Compass
 ## Notes: A compass bar for WoW Forever: directions, your quest targets and hand-ins, your own map pins, your group and your body. Works with Questie.
-## Version: 0.1.6
+## Version: 0.1.7
 ## Author: everyday3d
 ## License: GPL-3.0-or-later
 ## X-Website: https://github.com/everyday3d/ForeverLazyCompass
