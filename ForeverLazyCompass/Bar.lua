@@ -208,6 +208,7 @@ function addon.CompassMenu()
         Switch("My group", "showParty"),
         Switch("Lock the compass", "compassLocked"),
     }
+    items[#items + 1] = Switch("Glow when closing in", "compassGlow")
     items[#items + 1] = { text = "Skin: " .. addon.CompassSkinName() .. "  (click for the next)", fn = function() addon.CompassNextSkin(); addon.RefreshOptions() end }
     if #db.pins > 0 then items[#items + 1] = { text = "Remove all my pins (" .. #db.pins .. ")", fn = function() addon.Pins.Clear() end } end
     items[#items + 1] = { text = "Hide the compass", fn = function() addon.Toggle(false) end }
@@ -227,7 +228,7 @@ local function Import(provider)
     db.imported = true
     for _, key in ipairs({ "compassDirections", "compassDistance", "compassIcons", "compassText", "compassPill" }) do db[key] = s[key] == true end
     for _, key in ipairs({ "compassScale", "compassLocked", "compassHideCombat", "compassHideResting", "compassHideTaxi",
-                           "compassHideInstance", "units", "compassArrive", "compassSkin" }) do
+                           "compassHideInstance", "units", "compassArrive", "compassGlow", "compassSkin" }) do
         if s[key] ~= nil then db[key] = s[key] end
     end
     if s.pos then db.pos.compass = { point = s.pos.point, x = s.pos.x, y = s.pos.y } end

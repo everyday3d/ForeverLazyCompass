@@ -20,6 +20,7 @@ local LEFT = {
     { "compassText", "Next stop in words under the bar" },
     { "compassPill", "Soft pill look (rounded, pointer)" },
     { "compassArrive", "Flash and ding at pins and guard spots" },
+    { "compassGlow", "Glow when closing in" },
     { "compassLocked", "Lock it (untick to drag it)" },
 }
 local RIGHT = {
