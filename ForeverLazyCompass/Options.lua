@@ -131,6 +131,7 @@ local function Build()
         addon.ApplyLayout()
     end)
     Button("Remove all my pins", 330, right - 12, 160, function() addon.Pins.Clear(); addon.Print("all pins removed.") end)
+    if addon.UpdateRow then addon.UpdateRow(panel, 16, y - 150, 440) end
 end
 
 panel:SetScript("OnShow", function() Build(); addon.OptionsRefresh() end)

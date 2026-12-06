@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.10
+
+Fully restart the game after updating (this version adds a new file).
+
+### New
+- **Version line in the settings:** shows which version is running and whether a newer one has been seen. An addon cannot look it up online, so it learns of a newer version from players in your group or guild who run one, and says so in chat once.
+
+
 ## 0.1.9
 
 Fully restart the game after updating (this version adds a new file).
