@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.12
+
+### Changed
+- **Two mount trinkets:** the second mount trinket (Desert Rose and the like) now goes in your second trinket slot, and the first mount trinket in your first slot.
+
 ## 0.1.11
 
 ### New
