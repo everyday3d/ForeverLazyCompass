@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.9
+
+Fully restart the game after updating (this version adds a new file).
+
+### New
+- **Mount trinket:** your chosen trinket (Carrot on a Stick to start with) is put on when you mount, and your own comes back when you get off. On to start with; the settings have a Riding section where you also choose the trinket. With Forever Lazy installed, Forever Lazy does this instead.
+
 ## 0.1.8
 
 Fully restart the game after updating (this version adds new files).

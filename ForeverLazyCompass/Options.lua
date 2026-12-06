@@ -29,6 +29,8 @@ local RIGHT = {
     { "compassHideResting", "In cities and inns (resting)" },
     { "compassHideTaxi", "On a flight path" },
     { "compassHideInstance", "Inside a dungeon or raid" },
+    { "Riding" },
+    { "autoCarrot", "Wear my mount trinket while riding" },
     { "Questie" },
     { "useQuestie", "Use Questie's quest data" },
     { "questieButtons", "Questie's TomTom buttons make a pin" },
@@ -84,6 +86,7 @@ function addon.OptionsRefresh()
     for key, box in pairs(boxes) do box:SetChecked(db[key] == true) end
     if panel.size then panel.size:SetText(string.format("Size: %.1f", db.compassScale or 1)) end
     if panel.skin then panel.skin:SetText("Skin: " .. addon.CompassSkinName()) end
+    if panel.trinket then panel.trinket:SetText("Mount trinket: " .. addon.MountTrinketName()) end
     if panel.units then panel.units:SetText("Distances in " .. (db.units == "m" and "metres" or db.units == "steps" and "steps" or "yards")) end
 end
 
@@ -95,6 +98,8 @@ local function Build()
     title:SetText("ForeverLazy Compass")
     local y = Column(LEFT, 16)
     local right = Column(RIGHT, 330)
+    panel.trinket = Button("Mount trinket", 330, right - 8, 260, function() addon.MountTrinketMenu(addon.OptionsRefresh) end)
+    right = right - 30
 
     panel.size = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     panel.size:SetPoint("TOPLEFT", 20, y - 12)

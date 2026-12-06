@@ -11,6 +11,7 @@ local DEFAULTS = {
     compassBar = true,
     compassDirections = true, compassDistance = true, compassIcons = true, compassText = false, compassPill = true, compassArrive = true, compassGlow = true,
     compassScale = 1, compassLocked = false,
+    autoCarrot = true,
     compassHideCombat = false, compassHideResting = false, compassHideTaxi = false, compassHideInstance = true,
     showQuests = true, showPins = true, showParty = true, showBody = true,
     useQuestie = true, questieButtons = true,

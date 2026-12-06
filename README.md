@@ -12,6 +12,8 @@ A compass bar for WoW Forever. It shows:
 
 Right-click the bar for a quick menu, and hover a marker to see what it is. Drag the bar to move it.
 
+While you ride, it can wear your mount trinket (Carrot on a Stick, or another you choose) and give your own back afterwards. On to start with.
+
 It flashes gold and gives a soft ding when you reach one of your pins or a guard's spot (you can switch that off).
 
 ## With Questie
