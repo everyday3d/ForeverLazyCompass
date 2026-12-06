@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.11
+
+### New
+- **Two mount trinkets:** a tick box in the settings (off until you tick it). When you mount, a second mount trinket goes into your first trinket slot as well, and your own come back when you get off. Pick it with the new Second mount trinket button.
+
 ## 0.1.10
 
 Fully restart the game after updating (this version adds a new file).

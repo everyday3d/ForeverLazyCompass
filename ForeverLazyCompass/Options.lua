@@ -31,6 +31,7 @@ local RIGHT = {
     { "compassHideInstance", "Inside a dungeon or raid" },
     { "Riding" },
     { "autoCarrot", "Wear my mount trinket while riding" },
+    { "mountTrinketTwo", "... and a second one in my other slot" },
     { "Questie" },
     { "useQuestie", "Use Questie's quest data" },
     { "questieButtons", "Questie's TomTom buttons make a pin" },
@@ -87,6 +88,7 @@ function addon.OptionsRefresh()
     if panel.size then panel.size:SetText(string.format("Size: %.1f", db.compassScale or 1)) end
     if panel.skin then panel.skin:SetText("Skin: " .. addon.CompassSkinName()) end
     if panel.trinket then panel.trinket:SetText("Mount trinket: " .. addon.MountTrinketName()) end
+    if panel.trinket2 then panel.trinket2:SetText("Second: " .. addon.MountTrinketNameTwo()) end
     if panel.units then panel.units:SetText("Distances in " .. (db.units == "m" and "metres" or db.units == "steps" and "steps" or "yards")) end
 end
 
@@ -100,7 +102,8 @@ local function Build()
     local right = Column(RIGHT, 330)
     panel.trinket = Button("Mount trinket", 330, right - 8, 260, function() addon.MountTrinketMenu(addon.OptionsRefresh) end)
     right = right - 30
-
+    panel.trinket2 = Button("Second mount trinket", 330, right - 8, 260, function() addon.MountTrinketMenuTwo(addon.OptionsRefresh) end)
+    right = right - 30
     panel.size = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     panel.size:SetPoint("TOPLEFT", 20, y - 12)
     local function Size(delta)
