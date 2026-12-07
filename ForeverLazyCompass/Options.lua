@@ -30,7 +30,7 @@ local RIGHT = {
     { "compassHideTaxi", "On a flight path" },
     { "compassHideInstance", "Inside a dungeon or raid" },
     { "Riding" },
-    { "autoCarrot", "Wear my mount trinket while riding" },
+    { "autoCarrot", "Wear my riding set while riding" },
     { "mountTrinketTwo", "... and a second one in my other slot" },
     { "Questie" },
     { "useQuestie", "Use Questie's quest data" },
@@ -103,6 +103,8 @@ local function Build()
     panel.trinket = Button("Mount trinket", 330, right - 8, 260, function() addon.MountTrinketMenu(addon.OptionsRefresh) end)
     right = right - 30
     panel.trinket2 = Button("Second mount trinket", 330, right - 8, 260, function() addon.MountTrinketMenuTwo(addon.OptionsRefresh) end)
+    right = right - 30
+    Button("Riding set: every slot", 330, right - 8, 260, function() addon.RideWindow() end)
     right = right - 30
     panel.size = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     panel.size:SetPoint("TOPLEFT", 20, y - 12)

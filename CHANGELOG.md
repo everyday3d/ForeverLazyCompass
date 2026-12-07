@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.13
+
+### New
+- **Riding set for every slot:** your mount-speed gear and enchants go on when you mount, along with your mount trinket. Press "Riding set: every slot" in the settings to see each slot, drop your own pick on one, or right-click a slot to leave it alone.
+
+### Changed
+- **Mount trinkets:** only trinkets that really add mount speed are offered, and ones that work in certain places (The Desert Rose) are only worn there.
+- **Quest data:** updated from QuestieDB 1.1.11.
+
 ## 0.1.12
 
 ### Changed
