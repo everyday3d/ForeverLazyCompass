@@ -3,7 +3,7 @@
 ## 0.1.14
 
 ### Changed
-- **Quest data:** updated from QuestieDB 1.1.12. Quests from later WoW Forever phases, which are not in the game yet, are hidden the same way Questie hides them.
+- **Quest data:** updated from QuestieDB 1.1.12.
 
 ## 0.1.13
 
