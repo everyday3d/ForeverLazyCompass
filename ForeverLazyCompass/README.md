@@ -33,7 +33,7 @@ ForeverLazy Compass's. The first time, the bar takes over Forever Lazy's compass
 
 ## Commands
 
-`/fc` (on or off), `/fc pin [x y] [name]`, `/fc pins [clear]`, `/fc lock`, `/fc options`, `/fc debug`
+`/fc` (on or off), `/fc pin [x y] [name]`, `/fc pins [clear]`, `/fc lock`, `/fc options`, `/fc crafts` (or `/lazy crafts`), `/fc debug`
 
 ## Install
 

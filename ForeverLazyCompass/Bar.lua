@@ -294,9 +294,10 @@ local function Command(msg)
         db.compassLocked = not db.compassLocked
         addon.RefreshOptions()
         addon.Print("compass " .. (db.compassLocked and "locked" or "unlocked: drag it where you like"))
+    elseif cmd == "crafts" then addon.ToggleTradeSkills()
     elseif cmd == "debug" then Debug()
     else
-        addon.Print("/fc on or off, /fc pin [x y] [name], /fc pins [clear], /fc lock, /fc options, /fc debug")
+        addon.Print("/fc on or off, /fc pin [x y] [name], /fc pins [clear], /fc lock, /fc options, /fc crafts, /fc debug")
     end
 end
 addon.Command = Command

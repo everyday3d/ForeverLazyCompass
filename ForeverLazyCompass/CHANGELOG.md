@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.15
+
+### New
+- **Trade skills:** `/lazy crafts` or `/fc crafts` opens a small window with your trade skill levels. `/lazy` is only taken when Forever Lazy is not installed.
+
 ## 0.1.14
 
 ### Changed
