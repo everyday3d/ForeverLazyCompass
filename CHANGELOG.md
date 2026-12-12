@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.16
+
+### Fixed
+- A mount trinket that was already on when you mounted no longer stays on after you get off.
+
 ## 0.1.15
 
 ### New
