@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.17
+
+### Changed
+- Quest data updated to QuestieDB 1.1.14: new creature and object spots.
+
 ## 0.1.16
 
 ### Fixed
