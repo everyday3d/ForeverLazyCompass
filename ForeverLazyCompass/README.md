@@ -39,6 +39,10 @@ ForeverLazy Compass's. The first time, the bar takes over Forever Lazy's compass
 
 Put the `ForeverLazyCompass` folder in `World of Warcraft\_forever_\Interface\AddOns` and fully restart the game.
 
+## Something not working?
+
+Type `/fc debug` in chat. It prints your version and any errors from this addon since you logged in. Do the thing that goes wrong, then type it. Screenshot the lines and send them with your report.
+
 ## Licence
 
 GPL-3.0-or-later. Quest data comes from Questie (GPL-3.0); built on HereBeDragons, CallbackHandler and LibStub. See `media/CREDITS.txt`.

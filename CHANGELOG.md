@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.18
+
+Fully restart the game after updating (this version adds a new file).
+
+### New
+- **`/fc debug`** now also prints your version, any errors, and why the riding set did or didn't go on (`/fc why` does the same).
+
 ## 0.1.17
 
 ### Changed
