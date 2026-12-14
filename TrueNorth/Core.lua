@@ -20,9 +20,19 @@ local DEFAULTS = {
 }
 addon.DEFAULTS = DEFAULTS
 
+-- Settings and pins from when this add-on was ForeverLazy Compass: once. The stand-in in the old folder loads them, after
+-- this add-on has loaded, so they are written over the fresh ones in the same table
+function addon.TakeOld()
+    local db, old = TrueNorthDB, ForeverLazyCompassDB
+    if not db or db.moved or type(old) ~= "table" then return end
+    if old ~= db then for k, v in pairs(old) do db[k] = v end end
+    db.moved = true
+end
+
 function addon.InitDB()
-    ForeverLazyCompassDB = ForeverLazyCompassDB or {}
-    local db = ForeverLazyCompassDB
+    TrueNorthDB = TrueNorthDB or {}
+    addon.TakeOld()
+    local db = TrueNorthDB
     for k, v in pairs(DEFAULTS) do if db[k] == nil then db[k] = v end end
     db.pos = db.pos or {}
     db.pins = db.pins or {}

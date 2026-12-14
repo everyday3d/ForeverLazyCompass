@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+Fully restart the game after updating.
+
+### Changed
+- The addon folder is now `TrueNorth`. Your settings and pins move over by themselves. A small `ForeverLazyCompass` folder comes with it to carry them; delete it after your first login if you like.
+
 ## 0.2.0
 
 Fully restart the game after updating (this version adds a new file).

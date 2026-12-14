@@ -47,7 +47,7 @@ TrueNorth's. The first time, the bar takes over Forever Lazy's compass settings 
 
 ## Install
 
-Put the `ForeverLazyCompass` folder in `World of Warcraft\_forever_\Interface\AddOns` and fully restart the game.
+Put the `TrueNorth` folder (and `ForeverLazyCompass`, if you are moving from ForeverLazy Compass) in `World of Warcraft\_forever_\Interface\AddOns` and fully restart the game.
 
 ## Something not working?
 
