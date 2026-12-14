@@ -33,7 +33,7 @@ end
 function addon.GetDB() return addon.db end
 
 function addon.Print(msg)
-    local line = "|cff6bd16bForeverLazy Compass:|r " .. tostring(msg)
+    local line = "|cff6bd16bTrueNorth:|r " .. tostring(msg)
     if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage(line) else print(line) end
 end
 
@@ -54,7 +54,7 @@ function addon.ShowMenu(items, title)
         menu.buttons = {}
         if UISpecialFrames then table.insert(UISpecialFrames, "ForeverLazyCompass_Menu") end
     end
-    menu.title:SetText(title or "ForeverLazy Compass")
+    menu.title:SetText(title or "TrueNorth")
     local list = {}
     for _, it in ipairs(items) do list[#list + 1] = it end
     list[#list + 1] = { text = "Close", fn = function() end }

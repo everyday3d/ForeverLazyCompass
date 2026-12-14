@@ -1,6 +1,8 @@
-<p align="center"><img src="docs/logo.png" width="260" alt="ForeverLazy Compass"></p>
+<p align="center"><img src="docs/logo.png" width="260" alt="TrueNorth"></p>
 
-# ForeverLazy Compass
+# TrueNorth
+
+*(formerly ForeverLazy Compass)*
 
 A compass bar for WoW Forever. It shows:
 
@@ -16,26 +18,32 @@ While you ride, it can wear your riding set and give your own gear back afterwar
 
 It flashes gold and gives a soft ding when you reach one of your pins or a guard's spot (you can switch that off).
 
+## Thank-you
+
+Right-click the bar and switch on **Thank people who buff me**. Choose `/thank`, your own emote or a whisper (`%n` is their name, `%s` the buff),
+whether your group is thanked, and whether you are told who buffed you. It waits a minute before thanking the same person again, ignores buffs
+shorter than a minute and stays quiet in combat and dungeons. `/fc thank test` shows what would be said.
+
 ## With Questie
 
 Questie is optional.
 
-- Its quest data is used once it has loaded. ForeverLazy Compass's own data fills any gaps.
+- Its quest data is used once it has loaded. TrueNorth's own data fills any gaps.
 - The quest you focus in Questie's tracker comes first.
 - If TomTom is **not** installed, Questie's "Set TomTom Target" and Ctrl + click on its map icons put a pin on the compass.
-  To do that, ForeverLazy Compass answers in TomTom's place, for Questie only. You can switch this off in the settings.
+  To do that, TrueNorth answers in TomTom's place, for Questie only. You can switch this off in the settings.
   With TomTom installed, those buttons go to TomTom as usual.
 
 ## With Forever Lazy
 
 Sharing one bar needs a Forever Lazy version **newer than 0.35.1**. With 0.35.1 or older you will see two compasses: switch Forever Lazy's off with `/lazy compass`.
 
-There is one bar, drawn by ForeverLazy Compass. Forever Lazy adds your next stop to it, and its own quest markers take the place of
-ForeverLazy Compass's. The first time, the bar takes over Forever Lazy's compass settings and position.
+There is one bar, drawn by TrueNorth. Forever Lazy adds your next stop to it, and its own quest markers take the place of
+TrueNorth's. The first time, the bar takes over Forever Lazy's compass settings and position.
 
 ## Commands
 
-`/fc` (on or off), `/fc pin [x y] [name]`, `/fc pins [clear]`, `/fc lock`, `/fc options`, `/fc crafts` (or `/lazy crafts`), `/fc debug`
+`/fc` (on or off), `/fc pin [x y] [name]`, `/fc pins [clear]`, `/fc lock`, `/fc options`, `/fc crafts` (or `/lazy crafts`), `/fc thank`, `/fc debug` (`/truenorth` works too)
 
 ## Install
 

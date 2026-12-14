@@ -3,7 +3,7 @@ local ADDON, ns = ...
 local addon = ns.addon
 
 local panel = CreateFrame("Frame", "ForeverLazyCompass_Options", UIParent)
-panel.name = "ForeverLazy Compass"
+panel.name = "TrueNorth"
 panel:Hide()
 
 local LEFT = {
@@ -97,7 +97,7 @@ local function Build()
     built = true
     local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
     title:SetPoint("TOPLEFT", 16, -16)
-    title:SetText("ForeverLazy Compass")
+    title:SetText("TrueNorth")
     local y = Column(LEFT, 16)
     local right = Column(RIGHT, 330)
     panel.trinket = Button("Mount trinket", 330, right - 8, 260, function() addon.MountTrinketMenu(addon.OptionsRefresh) end)
@@ -143,7 +143,7 @@ panel:SetScript("OnShow", function() Build(); addon.OptionsRefresh() end)
 
 local category
 if Settings and Settings.RegisterCanvasLayoutCategory then
-    category = Settings.RegisterCanvasLayoutCategory(panel, "ForeverLazy Compass")
+    category = Settings.RegisterCanvasLayoutCategory(panel, "TrueNorth")
     Settings.RegisterAddOnCategory(category)
 elseif InterfaceOptions_AddCategory then
     InterfaceOptions_AddCategory(panel)

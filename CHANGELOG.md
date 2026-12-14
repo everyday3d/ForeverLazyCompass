@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+Fully restart the game after updating (this version adds a new file).
+
+### New
+- **ForeverLazy Compass is now TrueNorth**, with a new logo. Your settings and pins are kept. The addon folder keeps its old name.
+- **Thank people who buff you:** right-click the bar to switch it on (off to start with). Thank with `/thank`, your own emote or a whisper.
+- `/truenorth` opens the same commands as `/fc`.
+
 ## 0.1.18
 
 Fully restart the game after updating (this version adds a new file).

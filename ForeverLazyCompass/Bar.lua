@@ -196,6 +196,9 @@ function addon.CompassMenu()
             addon.RefreshOptions()
         end }
     end
+    local function Switch2(text, key)        -- (on unless it was turned off)
+        return { text = (db[key] ~= false and "|cff55ff55on|r   " or "off  ") .. text, fn = function() db[key] = db[key] == false end }
+    end
     local items = {
         Switch("Directions (N, E, S, W)", "compassDirections"),
         Switch("Distance under the markers", "compassDistance"),
@@ -211,9 +214,18 @@ function addon.CompassMenu()
     items[#items + 1] = Switch("Glow when closing in", "compassGlow")
     items[#items + 1] = { text = "Skin: " .. addon.CompassSkinName() .. "  (click for the next)", fn = function() addon.CompassNextSkin(); addon.RefreshOptions() end }
     if #db.pins > 0 then items[#items + 1] = { text = "Remove all my pins (" .. #db.pins .. ")", fn = function() addon.Pins.Clear() end } end
+    if addon.ThankSettings and not addon.ThankQuiet() then
+        items[#items + 1] = Switch("Thank people who buff me", "autoThank")
+        if db.autoThank == true then
+            items[#items + 1] = { text = "     Thank with: " .. addon.ThankHowName() .. "  (click for the next)", fn = function() addon.ThankNextHow(); addon.ThankPreview() end }
+            if addon.ThankSettings().how ~= "emote" then items[#items + 1] = { text = "     Change the words", fn = function() addon.ThankAskWords() end } end
+            items[#items + 1] = Switch2("     Not people in my group", "thankSkipGroup")
+            items[#items + 1] = Switch2("     Tell me who buffed me", "thankNote")
+        end
+    end
     items[#items + 1] = { text = "Hide the compass", fn = function() addon.Toggle(false) end }
     items[#items + 1] = { text = "All the settings", fn = function() addon.OpenOptions() end }
-    addon.ShowMenu(items, "ForeverLazy Compass")
+    addon.ShowMenu(items, "TrueNorth")
 end
 
 --------------------------------------------------------------------------------
@@ -294,16 +306,18 @@ local function Command(msg)
         db.compassLocked = not db.compassLocked
         addon.RefreshOptions()
         addon.Print("compass " .. (db.compassLocked and "locked" or "unlocked: drag it where you like"))
+    elseif cmd == "thank" and addon.HandleExtraCommand then addon:HandleExtraCommand("thank", rest)
     elseif cmd == "crafts" then addon.ToggleTradeSkills()
     elseif cmd == "debug" then Debug()
     else
-        addon.Print("/fc on or off, /fc pin [x y] [name], /fc pins [clear], /fc lock, /fc options, /fc crafts, /fc debug")
+        addon.Print("/fc on or off, /fc pin [x y] [name], /fc pins [clear], /fc lock, /fc thank, /fc options, /fc crafts, /fc debug")
     end
 end
 addon.Command = Command
 
 SLASH_FOREVERLAZYCOMPASS1 = "/fc"
 SLASH_FOREVERLAZYCOMPASS2 = "/flc"
+SLASH_FOREVERLAZYCOMPASS3 = "/truenorth"
 if SlashCmdList then SlashCmdList["FOREVERLAZYCOMPASS"] = Command end
 
 --------------------------------------------------------------------------------
