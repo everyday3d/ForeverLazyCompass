@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1
+
+Fully restart the game after updating.
+
+### New
+- Quest data rebuilt from QuestieDB 1.1.15.
+- After an update, what changed is shown in chat, once.
+
 ## 0.3.0
 
 Fully restart the game after updating.
